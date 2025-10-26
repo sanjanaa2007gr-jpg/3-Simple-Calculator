@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Calculator</title>
+<style>
+body{font-family:Arial;text-align:center;background:#f0f0f0;padding:30px;}
+input{padding:10px;margin:5px;width:120px;border-radius:5px;border:1px solid #ccc;}
+button{padding:10px 15px;margin:3px;border:none;background:#4c155a;color:white;border-radius:5px;cursor:pointer;transition:0.3s;}
+button:hover{background:#b2196b;}
+#res{margin-top:15px;font-weight:bold;font-size:1.2em;color:#333;}
+</style>
+</head>
+<body>
+<h2>Simple Calculator</h2>
+<input id="num1" type="number" placeholder="Number 1">
+<input id="num2" type="number" placeholder="Number 2"><br>
+<button onclick="calc('+')">+</button>
+<button onclick="calc('-')">-</button>
+<button onclick="calc('*')">*</button>
+<button onclick="calc('/')">/</button>
+<p id="res"></p>
+<script>
+function calc(op){
+ let a=parseFloat(document.getElementById('num1').value);
+ let b=parseFloat(document.getElementById('num2').value);
+ let r=op==='+'?a+b:op==='-'?a-b:op==='*'?a*b:a/b;
+ document.getElementById('res').innerText="Result: "+r;
+}
+</script>
+</body>
+</html>
